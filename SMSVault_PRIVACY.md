@@ -1,7 +1,7 @@
 # Privacy Policy for SMS Vault 🛡️
 
 **Last Updated:** December 23, 2026  
-**App Version:** v1.3.4  
+  
 
 At **SMS Vault**, your privacy is our absolute priority. SMS Vault is a **serverless, on-device** SMS & MMS client and vault application. SMS Vault has no servers of its own. We never sell or share your personal data, and we receive none, except what you choose to email us yourself: a reported message (section 5) or a question (section 7). You can read this policy in the app at any time, in **Settings → Help → Privacy policy**.
 
