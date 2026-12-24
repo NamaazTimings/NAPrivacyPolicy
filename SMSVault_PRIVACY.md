@@ -1,22 +1,23 @@
 # Privacy Policy for SMS Vault 🛡️
 
 **Last Updated:** December 23, 2026  
-**App Version:** v1.3.0  
+**App Version:** v1.3.4  
 
-At **SMS Vault**, your privacy is our absolute priority. SMS Vault is a **serverless, on-device** SMS & MMS client and vault application. We do not collect, monetize, or share any personal data, and SMS Vault has no servers of its own.
+At **SMS Vault**, your privacy is our absolute priority. SMS Vault is a **serverless, on-device** SMS & MMS client and vault application. SMS Vault has no servers of its own. We never sell or share your personal data, and we receive none, except what you choose to email us yourself: a reported message (section 5) or a question (section 7). You can read this policy in the app at any time, in **Settings → Help → Privacy policy**.
 
 ---
 
 ## 🔒 1. Core Privacy Commitments
 
-* **No servers, no tracking**: SMS Vault makes **no network requests** for telemetry, analytics, crash reporting, or advertising, and sends your messages nowhere.
-* **The app reaches outside your phone only for the following**, apart from the messages and calls you send and the backups you set up. All but the daily update check are things you start yourself:
+* **No servers, no tracking**: SMS Vault makes **no network requests** for telemetry, analytics, crash reporting, or advertising, and never sends your messages anywhere by itself.
+* **The app reaches outside your phone only for the following**, apart from the messages you send, the calls you make, the backups you set up and Android's own backup (section 3). All but the daily update check are things you start yourself:
   * **Choosing a location to share**: the map pictures and place search come from **OpenStreetMap** (operated by the OpenStreetMap Foundation). When you open the location picker, the area you look at, what you type into the search box and your internet address go to OpenStreetMap's servers, under [their privacy policy](https://osmfoundation.org/wiki/Privacy_Policy). The picker says so on screen. Your messages are never sent.
   * **Checking a balance by missed call**: SMS Vault opens your phone app with the bank's number filled in, and you place the call. The bank sees your number, as with any call, and replies by SMS.
   * **Opening a link** in a message: it opens in your browser or the linked app.
+  * **Sharing an exported conversation** (PDF or HTML): it goes to the app you pick.
   * **Emailing reported messages** (see section 5): only when you choose to, through your own email app.
   * **Checking for updates**: if you installed SMS Vault from Google Play, it asks the Play Store app on your phone whether a newer version is out: by itself at most once a day when you open the app, and when you tap Check for updates. Google Play does the check under [Google's own privacy policy](https://policies.google.com/privacy); SMS Vault adds none of your messages, contacts or payments to it.
-* **On-device processing**: All message processing, MMS decoding, contact lookup, call log integration, and vault encryption/backups happen locally on your Android device. So do these features, which read your messages on the phone only:
+* **On-device processing**: All message processing, MMS decoding, contact lookup, and vault encryption/backups happen locally on your Android device. So do these features, which read your messages on the phone only:
   * **Accounts**: payments, balances and card bills read from bank, card and wallet messages.
   * **Payment alerts from apps** (off until you turn it on and allow notification access): notifications from the apps you tick (Gmail or Outlook for bank emails, UPI apps, bank apps) are read on the phone for payments. Only the payment found (amount, date, account digits, payee) is saved; the notification itself, and every notification from any other app, is ignored and never saved. Remove access any time in Settings.
   * **Reminders**: due dates, trips and appointments, closed automatically when a later message says a bill was paid or a booking cancelled.
@@ -28,17 +29,18 @@ At **SMS Vault**, your privacy is our absolute priority. SMS Vault is a **server
 
 ## 🔑 2. Permissions & How They Are Used
 
-SMS Vault requests system permissions strictly to deliver core messaging, vaulting, and privacy functions:
+SMS Vault requests system permissions strictly to deliver core messaging, vaulting, and privacy functions.
+
+SMS access is asked for only after you make SMS Vault your default SMS app. SMS Vault does not ask for your call log.
 
 | Permission | Purpose |
 | :--- | :--- |
 | `READ_SMS` / `RECEIVE_SMS` / `SEND_SMS` | Core SMS functionality to view, send, receive, and automatically back up text messages. |
 | `RECEIVE_MMS` / `RECEIVE_WAP_PUSH` / `SEND_RESPOND_VIA_MESSAGE` | Receiving and sending MMS multimedia messages and attachments, and quick replies from the phone app. |
 | `READ_CONTACTS` | Resolving phone numbers into contact names and photos for displaying in conversation threads. |
-| `READ_CALL_LOG` / `WRITE_CALL_LOG` | Showing call history in conversations, backing it up, and restoring it from your backup. |
 | `READ_PHONE_STATE` | Showing your SIM names when you have two SIMs, and picking the right one to send from. |
 | `CALL_PHONE` | Calling a number from a message when you tap it. |
-| `RECORD_AUDIO` | Recording a voice message, only while you hold the record button. |
+| `RECORD_AUDIO` | Recording a voice message, only from when you tap Record until you tap Stop (2 minutes at most). |
 | `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION` | Sharing your current location in a message, only when you ask to. |
 | `INTERNET` / `ACCESS_NETWORK_STATE` | The map and place search in the location picker (see section 1), and waiting for a connection, or for Wi-Fi if you choose that, before a backup. |
 | Notification access (`BIND_NOTIFICATION_LISTENER_SERVICE`) | Payment alerts from apps, only after you turn it on and allow it in Android's settings (see section 1). |
@@ -60,7 +62,7 @@ SMS Vault requests system permissions strictly to deliver core messaging, vaulti
   * `YYYY-MM/` and `raw/YYYY-MM/`: small change files with the newest messages of a month, combined into the month files once the month ends.
   * `snapshots/YYYY-MM.json`: a frozen copy of each month that has ended, never written again.
   * `mms/`: picture, voice and other multimedia messages with their attachments, unless you turned this off.
-  * `calls/`: call history, if you turned it on.
+  * `calls/`: call history, only in backups made by a version before 1.3.1. It is left as it is and no longer added to.
   * `meta.json` and `settings/`: pins, tags, blocked senders, your settings, the accounts you hid (bank name and last four digits), reminders and scheduled messages that have not been sent yet. The app lock PIN and the backup passphrase are never saved there.
 * If you select a cloud-synced directory (e.g., Google Drive, Nextcloud, or Syncthing), file synchronization is managed entirely by your selected cloud provider—not by SMS Vault.
 * **Android's own backup** (Google's cloud backup, if you have it on) gets only SMS Vault's settings. These include the bank name and last four digits of accounts you hid or that a UPI app pays from, the apps you ticked for payment alerts, and any missed-call number you saved; never a balance or a payment. Your drafts, scheduled messages and the numbers you blocked or marked as spam or not spam are left out, so message text and other people's numbers stay off Google's servers. SMS Vault's own backup, above, keeps them. The locked backup passphrase is never included.
@@ -70,7 +72,7 @@ SMS Vault requests system permissions strictly to deliver core messaging, vaulti
 
 ## 🚫 4. Third-Party Analytics & Advertising
 
-SMS Vault contains **no advertising frameworks, no analytics and no tracking scripts**. The one Google service library in it is **Google Play's in-app updates**, used only to check for and install new versions (see section 1). Your messages, contacts, call history, and usage habits are never analyzed off your phone or shared with third parties.
+SMS Vault contains **no advertising frameworks, no analytics and no tracking scripts**. The one Google service library in it is **Google Play's in-app updates**, used only to check for and install new versions (see section 1). Your messages, contacts and usage habits are never analyzed off your phone or shared with third parties.
 
 SMS Vault includes these works, used under their licences:
 * **Noto Emoji** animations by Google, CC BY 4.0.
