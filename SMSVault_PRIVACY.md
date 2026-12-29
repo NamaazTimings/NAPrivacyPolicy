@@ -1,7 +1,6 @@
 # Privacy Policy for SMS Vault 🛡️
 
-**Last Updated:** December 23, 2026  
-  
+**Last Updated:** December 29, 2026
 
 At **SMS Vault**, your privacy is our absolute priority. SMS Vault is a **serverless, on-device** SMS & MMS client and vault application. SMS Vault has no servers of its own. We never sell or share your personal data, and we receive none, except what you choose to email us yourself: a reported message (section 5) or a question (section 7). You can read this policy in the app at any time, in **Settings → Help → Privacy policy**.
 
@@ -16,13 +15,14 @@ At **SMS Vault**, your privacy is our absolute priority. SMS Vault is a **server
   * **Opening a link** in a message: it opens in your browser or the linked app.
   * **Sharing an exported conversation** (PDF or HTML): it goes to the app you pick.
   * **Emailing reported messages** (see section 5): only when you choose to, through your own email app.
-  * **Checking for updates**: if you installed SMS Vault from Google Play, it asks the Play Store app on your phone whether a newer version is out: by itself at most once a day when you open the app, and when you tap Check for updates. Google Play does the check under [Google's own privacy policy](https://policies.google.com/privacy); SMS Vault adds none of your messages, contacts or payments to it.
+  * **Checking for updates**: if you installed SMS Vault from Google Play, it asks the Play Store app on your phone whether a newer version is out: by itself the first time you open the app each day, and when you tap Check for updates. Nothing downloads until you tap Update. Google Play does the check under [Google's own privacy policy](https://policies.google.com/privacy); SMS Vault adds none of your messages, contacts or payments to it.
 * **On-device processing**: All message processing, MMS decoding, contact lookup, and vault encryption/backups happen locally on your Android device. So do these features, which read your messages on the phone only:
   * **Accounts**: payments, balances and card bills read from bank, card and wallet messages.
   * **Payment alerts from apps** (off until you turn it on and allow notification access): notifications from the apps you tick (Gmail or Outlook for bank emails, UPI apps, bank apps) are read on the phone for payments. Only the payment found (amount, date, account digits, payee) is saved; the notification itself, and every notification from any other app, is ignored and never saved. Remove access any time in Settings.
   * **Reminders**: due dates, trips and appointments, closed automatically when a later message says a bill was paid or a booking cancelled.
   * **Scam check**: a score with reasons for messages that look like scams.
   * **Smart cards and conversation summaries**: bookings, deliveries and bills shown as cards, and a short summary at the top of a conversation.
+  * **RCS message alerts**: when Google Messages saves a copy of an RCS message in your phone's shared message storage, SMS Vault reads that copy on the phone to show the sender's name and alert you. You can turn the alerts off in Settings > Notifications.
   * **Sender and link labels**: names of registered Indian businesses for their sender codes, and what a link is for (track, pay, give feedback, raise a complaint, report fraud).
 
 ---
@@ -61,11 +61,14 @@ SMS access is asked for only after you make SMS Vault your default SMS app. SMS 
   * `YYYY-MM.txt` and `raw/YYYY-MM.json`: each month's messages. A message deleted from the phone stays in the backup, marked as deleted, so it can be put back.
   * `YYYY-MM/` and `raw/YYYY-MM/`: small change files with the newest messages of a month, combined into the month files once the month ends.
   * `snapshots/YYYY-MM.json`: a frozen copy of each month that has ended, never written again.
-  * `mms/`: picture, voice and other multimedia messages with their attachments, unless you turned this off.
+  * `YYYY-MM.damaged`: a month file that could not be opened, kept beside the good copy that took its place.
+  * `mms/`: picture, voice and other multimedia messages (MMS) with their attachments, unless you turned this off. RCS messages that Google Messages saved on your phone are included only if you turn on "RCS messages".
   * `calls/`: call history, only in backups made by a version before 1.3.1. It is left as it is and no longer added to.
-  * `meta.json` and `settings/`: pins, tags, blocked senders, your settings, the accounts you hid (bank name and last four digits), reminders and scheduled messages that have not been sent yet. The app lock PIN and the backup passphrase are never saved there.
+  * `meta.json` and `settings/`: pins, tags, blocked senders, your settings, the accounts you hid and the debit cards you linked to an account or said are not linked (bank name and last four digits), reminders and scheduled messages that have not been sent yet. The app lock PIN and the backup passphrase are never saved there.
+* While a backup file is being saved, a private copy of it stays in the app's own storage on your phone until the saved file has been checked. Then it is deleted.
+* When you turn on encryption, the next backup also encrypts the readable files SMS Vault saved there before. Your cloud provider may keep older versions of a file for some time.
 * If you select a cloud-synced directory (e.g., Google Drive, Nextcloud, or Syncthing), file synchronization is managed entirely by your selected cloud provider—not by SMS Vault.
-* **Android's own backup** (Google's cloud backup, if you have it on) gets only SMS Vault's settings. These include the bank name and last four digits of accounts you hid or that a UPI app pays from, the apps you ticked for payment alerts, and any missed-call number you saved; never a balance or a payment. Your drafts, scheduled messages and the numbers you blocked or marked as spam or not spam are left out, so message text and other people's numbers stay off Google's servers. SMS Vault's own backup, above, keeps them. The locked backup passphrase is never included.
+* **Android's own backup** (Google's cloud backup, if you have it on) gets only SMS Vault's settings. These include the bank name and last four digits of accounts you hid, cards you linked (or said are not linked) and accounts a UPI app pays from, the apps you ticked for payment alerts, and any missed-call number you saved; never a balance or a payment. Your drafts, scheduled messages, picture messages waiting to be downloaded and the numbers you blocked or marked as spam or not spam are left out, so message text and other people's numbers stay off Google's servers. SMS Vault's own backup, above, keeps them. The locked backup passphrase is never included.
 * Saved payments, reminders and reports stay in the app's private storage on your phone and are not part of Android's backup. Reminders and scheduled messages are in SMS Vault's own backup, above.
 
 ---
